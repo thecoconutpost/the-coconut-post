@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%A5%3C/text%3E%3C/svg%3E">
 <title>The Coconut Post — Finance, Savings, Stocks &amp; Mutual Funds</title>
 <meta name="description" content="The Coconut Post by Mr. Coconut: personal finance, savings, stocks and mutual funds explained simply — emergency funds, debt payoff, budgeting and SIP investing for a normal salary.">
 <link rel="canonical" href="https://www.thecoconutpost.in/">
@@ -26,22 +26,22 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,syste
 a{color:inherit}img{display:block;max-width:100%}button,input{min-height:42px;font:inherit}
 .wrap{max-width:1220px;margin:0 auto;padding:0 20px}
 .masthead{text-align:center;padding:36px 20px 22px}
+.title-row{display:flex;justify-content:center;align-items:flex-start;gap:14px;flex-wrap:wrap}
 h1{font-family:Newsreader,Georgia,serif;font-size:clamp(46px,8vw,92px);line-height:.95;margin:6px 0;font-weight:800;letter-spacing:-.02em;color:var(--green)}
 h1 em{color:var(--green2);font-style:normal}
-.tagline{font-family:Newsreader,serif;font-style:italic;font-size:clamp(17px,2.4vw,22px);color:var(--muted);margin:0}
-.tagline .ml{font-family:"Noto Sans Malayalam",sans-serif;font-style:normal;font-weight:700;color:var(--clay)}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;margin-top:20px;background:var(--card);border:1.5px solid var(--gold);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.04em;border-radius:999px;padding:6px 13px 6px 10px;box-shadow:0 6px 16px rgba(11,61,46,.12);white-space:nowrap}
+.ai-badge svg{width:15px;height:15px;fill:var(--clay);flex:none}
+@media(max-width:640px){.ai-badge{margin-top:2px;margin-bottom:8px}}
 nav{position:sticky;top:0;z-index:30;background:var(--green);color:#fff;box-shadow:0 6px 20px rgba(11,61,46,.25)}
-.navin{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:9px 0}
-.navbtn{background:none;border:0;color:#eaf5ec;font-weight:700;font-size:14.5px;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+.navin{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:9px 0}
+.navin::-webkit-scrollbar{display:none}
+.navbtn{flex:0 0 auto;background:none;border:0;color:#eaf5ec;font-weight:700;font-size:14px;padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
 .navbtn:hover{background:rgba(255,255,255,.12)}
-.navbtn[aria-pressed="true"]{background:var(--gold);color:var(--green)}
-.navbtn-sip{background:var(--gold);color:var(--green);font-weight:800}
-.navbtn-sip:hover{background:#f2b63a}
+.navbtn[aria-pressed="true"],.navbtn[aria-current="true"]{background:var(--gold);color:var(--green)}
 #calculator,#sip,section[id]{scroll-margin-top:76px}
-@media(max-width:900px){#calculator,#sip,section[id]{scroll-margin-top:150px}}
-@media(max-width:560px){#calculator,#sip,section[id]{scroll-margin-top:196px}}
 .calc .share-block{margin:0 0 22px}
-.search{margin-left:auto}.search input{border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;padding:8px 16px;min-width:175px}
+.search{margin-left:auto;flex:0 0 auto}.search input{border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;padding:8px 16px;min-width:155px}
+@media(max-width:900px){.search{margin-left:6px}}
 .search input::placeholder{color:#cfe6d4}
 .hero{display:grid;grid-template-columns:1.05fr 1.35fr;gap:34px;align-items:center;padding:38px 0 10px}
 .kicker{color:var(--clay);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:0 0 10px}
@@ -149,6 +149,26 @@ section{padding:38px 0 4px}
 .avatar{width:112px;height:112px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:56px;border:4px solid var(--gold)}
 .about h3{font-family:Newsreader,serif;font-size:32px;margin:0 0 8px;color:var(--green)}
 .about p{color:var(--muted);line-height:1.75;margin:0}
+.contact{background:var(--green);color:#eef7ef;border-radius:20px;padding:32px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1.25fr;gap:34px;align-items:start}
+.contact .kicker{color:var(--gold)}
+.contact h2{font-family:Newsreader,serif;font-size:clamp(29px,4vw,40px);margin:0 0 10px;color:#fff}
+.contact p{color:#cfe6d4;line-height:1.7;margin:0;max-width:440px}
+.contact-form{background:var(--card);border-radius:16px;padding:24px;display:grid;gap:15px}
+.contact-form label{display:block;font-weight:800;font-size:13.5px;color:var(--green);margin:0 0 6px}
+.contact-form label span{font-weight:600;color:var(--muted)}
+.contact-form input,.contact-form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:11px 14px;font:inherit;font-size:15.5px}
+.contact-form textarea{min-height:132px;resize:vertical;line-height:1.6}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#8a978c}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.btn-send{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--gold);color:var(--green);border:0;border-radius:999px;padding:12px 26px;font-weight:800;min-height:48px;cursor:pointer;justify-self:start;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.btn-send:hover{background:#f2b63a}
+.btn-send:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn-send svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact .contact-note{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.contact .contact-status{font-size:13.5px;font-weight:700;line-height:1.55;color:var(--green2);margin:0;min-height:0}
+.contact-status:empty{display:none}
+@media(max-width:900px){.contact{grid-template-columns:1fr;gap:22px}.contact p{max-width:620px}}
+@media(max-width:560px){.contact{padding:24px 20px}.contact-form{padding:20px 16px}.btn-send{width:100%}}
 .disclaimer{border:1px solid #f0c9c2;background:#fff5f2;border-radius:16px;padding:28px 30px;max-width:860px}
 .disclaimer h2{font-family:Newsreader,serif;font-size:34px;margin:0 0 6px;color:var(--green)}
 .disclaimer .updated{font-size:13px;color:var(--muted);margin:0 0 14px}
@@ -167,6 +187,15 @@ footer a{color:var(--gold);font-weight:800;text-underline-offset:3px}
 footer{background:var(--green);color:#cfe6d4;margin-top:46px;padding:34px 0 42px;text-align:center;line-height:1.75;font-size:14px}
 footer .fname{font-family:Newsreader,serif;font-size:30px;color:#fff;font-weight:800}
 footer .disc{max-width:780px;margin:14px auto 0;padding:0 20px;font-size:11.5px;line-height:1.55;color:#ff9d8f}
+footer .footer-ai{margin:12px auto 6px;padding:0 16px;display:flex;justify-content:center}
+.footer-ai-pill{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 9px;max-width:100%;background:linear-gradient(135deg,#f2fbff 0%,#c9f0ff 45%,#8fdcff 100%);color:#06324a;border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:5px 14px 5px 11px;box-shadow:0 6px 18px rgba(143,220,255,.3),inset 0 1px 0 #fff;line-height:1.3;text-align:center}
+.footer-ai-badge{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#045a86;white-space:nowrap}
+.footer-ai-badge svg{width:13px;height:13px;fill:#0284c7;flex:none}
+.footer-ai-dot{width:4px;height:4px;border-radius:50%;background:#0284c7;opacity:.55;flex:none}
+.footer-ai-text{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:700;font-size:13.5px;color:#06324a;white-space:nowrap}
+@media(max-width:420px){.footer-ai-pill{border-radius:18px;padding:6px 12px}.footer-ai-dot{display:none}.footer-ai-text{white-space:normal}}
+.disclaimer .disclaimer-ai{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:15px;line-height:1.6;color:#3d4a3f}
+.disclaimer .disclaimer-ai .ai-badge{margin:0}
 dialog{border:0;border-radius:20px;max-width:780px;width:calc(100% - 32px);padding:0;background:var(--cream);color:var(--ink);max-height:90vh}
 dialog::backdrop{background:rgba(8,30,18,.68)}
 .modal{position:relative}.modal img{width:100%;aspect-ratio:16/8;object-fit:cover}
@@ -205,17 +234,17 @@ dialog::backdrop{background:rgba(8,30,18,.68)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body id="top">
-<header class="masthead"><h1>The Coconut <em>Post</em></h1>
-<p class="tagline">Finance, savings, stocks &amp; mutual funds</p></header>
+<header class="masthead"><div class="title-row"><h1>The Coconut <em>Post</em></h1></div>
+</header>
 <nav aria-label="Blog menu"><div class="wrap navin" id="menu">
 <button class="navbtn" data-cat="all" aria-pressed="true">Home</button>
-<a class="navbtn navbtn-sip" href="#sip">SIP Calculator</a>
+<button class="navbtn" data-cat="news" aria-pressed="false">News</button>
+<a class="navbtn" href="#sip">SIP Calculator</a>
 <button class="navbtn" data-cat="personal" aria-pressed="false">Personal Finance</button>
 <button class="navbtn" data-cat="savings" aria-pressed="false">Savings</button>
 <button class="navbtn" data-cat="stocks" aria-pressed="false">Stocks</button>
 <button class="navbtn" data-cat="mutual" aria-pressed="false">Mutual Funds</button>
-<button class="navbtn" data-cat="news" aria-pressed="false">News</button>
-<a class="navbtn" href="#about">About</a><a class="navbtn" href="#disclaimer">Disclaimer</a>
+<a class="navbtn" href="#about">About</a><a class="navbtn" href="#contact">Contact</a><a class="navbtn" href="#disclaimer">Disclaimer</a>
 <div class="search"><input id="q" type="search" placeholder="Search posts…" aria-label="Search posts"></div>
 </div></nav>
 <main class="wrap">
@@ -309,8 +338,22 @@ dialog::backdrop{background:rgba(8,30,18,.68)}
 <div><p class="kicker">About</p><h3>Hi, I'm Mr. Coconut</h3>
 <p>The Coconut Post is my personal blog. I write about finance, savings, stocks, mutual funds and personal finance — topics I'm learning and practising in my own life. Think of this as notes from a fellow learner: what worked, what confused me, and the simple systems I'm building for my own money. If a post helps you save a little more or invest a little calmer, it has done its job.</p></div></div></section>
 
+<section id="contact"><div class="contact">
+<div><p class="kicker">Contact</p><h2>Talk to Mr. Coconut</h2>
+<p>Have a question about a post, or a money topic you want explained simply? Write your message here and send it.</p></div>
+<form class="contact-form" id="contactForm">
+<div><label for="contactName">Your name</label><input id="contactName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required></div>
+<div><label for="contactSubject">Subject <span>(optional)</span></label><input id="contactSubject" name="subject" type="text" maxlength="120" placeholder="What is this about?"></div>
+<div><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" maxlength="4000" placeholder="Write your message…" required></textarea></div>
+<button type="submit" class="btn-send"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send Message</button>
+<p class="contact-note">Tapping Send opens your mail app with this message ready — just press send there.</p>
+<p class="contact-status" id="contactStatus" aria-live="polite"></p>
+</form>
+</div></section>
+
 <section id="disclaimer"><div class="disclaimer"><h2>Disclaimer</h2>
 <p class="updated">The Coconut Post · Last updated: 27 December 2026</p>
+<p class="disclaimer-ai"><span class="ai-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zm7 11 .9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg>AI Assisted</span><span><em>Content created with AI assistance, reviewed by Author</em></span></p>
 <p class="summary"><strong>Disclaimer:</strong> The Coconut Post shares general educational information and personal experience only. It is not financial, investment or tax advice, and Mr. Coconut is not a SEBI-registered investment adviser. Mutual fund and stock market investments are subject to market risks — read all scheme-related documents carefully and consider speaking to a qualified adviser before investing.</p>
 
 <h3>1. Education only</h3>
@@ -352,7 +395,8 @@ dialog::backdrop{background:rgba(8,30,18,.68)}
 </main>
 <footer><div class="fname">The Coconut Post</div><div>Finance · Savings · Stocks · Mutual Funds</div>
 <div>© The Coconut Post · Mr. Coconut</div>
-<div><a href="#disclaimer">Disclaimer</a></div>
+<div class="footer-ai"><span class="footer-ai-pill"><span class="footer-ai-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zm7 11 .9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg>AI Assisted</span><span class="footer-ai-dot" aria-hidden="true"></span><span class="footer-ai-text">Reviewed by Author</span></span></div>
+<div><a href="#contact">Contact</a> &nbsp;·&nbsp; <a href="#disclaimer">Disclaimer</a></div>
 <p class="disc"><strong>Disclaimer:</strong> General educational information and personal experience only — not financial, investment or tax advice. Market investments carry risk; please do your own research before investing.</p></footer>
 <dialog id="reader" aria-label="Article reader"><div class="modal">
 <button class="close" id="closeBtn" aria-label="Close article">×</button>
@@ -600,10 +644,24 @@ document.getElementById("reader").addEventListener("close",function(){
 currentPost=null;
 if(HASH_ID[location.hash.replace(/^#\/?/,"")]){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 });
+function selectNav(selected){
+document.querySelectorAll("#menu .navbtn").forEach(function(c){
+var on=c===selected;
+if(c.hasAttribute("data-cat"))c.setAttribute("aria-pressed",on?"true":"false");
+else if(on)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current");
+});}
 function setCat(cat){state.cat=cat;
-document.querySelectorAll("#menu .navbtn[data-cat]").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-cat")===cat?"true":"false")});
+selectNav(document.querySelector('#menu .navbtn[data-cat="'+cat+'"]'));
 render();document.getElementById("posts").scrollIntoView({behavior:"smooth"});}
 document.querySelectorAll("[data-cat]").forEach(function(el){el.addEventListener("click",function(){setCat(el.getAttribute("data-cat"))})});
+document.querySelectorAll("#menu a.navbtn").forEach(function(a){a.addEventListener("click",function(){selectNav(a)})});
+function selectNavFromHash(){
+var h=location.hash.replace(/^#\/?/,"").toLowerCase();
+var target={"sip":"#sip","sip-calculator":"#sip","calculator":"#sip","about":"#about","contact":"#contact","disclaimer":"#disclaimer"}[h];
+if(target)selectNav(document.querySelector('#menu a.navbtn[href="'+target+'"]'));
+}
+window.addEventListener("hashchange",selectNavFromHash);
+selectNavFromHash();
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;render()});
 function inr(n){if(n>=1e7)return "₹"+(n/1e7).toFixed(2)+" crore";if(n>=1e5)return "₹"+(n/1e5).toFixed(2)+" lakh";return "₹"+Math.round(n).toLocaleString("en-IN")}
 function inrFull(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
@@ -708,6 +766,18 @@ if(calcState.goal==="Custom")document.getElementById("customGoalName").focus();
 });
 });
 document.getElementById("customGoalName").addEventListener("input",calcGoal);
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+var name=document.getElementById("contactName").value.trim();
+var subject=document.getElementById("contactSubject").value.trim()||"Message for The Coconut Post";
+var message=document.getElementById("contactMessage").value.trim();
+if(!name||!message)return;
+var body="Hello Mr. Coconut,\n\n"+message+"\n\n— "+name+"\n\nSent from The Coconut Post contact form";
+document.getElementById("contactStatus").textContent="Opening your mail app — press send there to deliver your message.";
+var mailLink=document.createElement("a");
+mailLink.href="mailto:coconutpost1@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+document.body.appendChild(mailLink);mailLink.click();mailLink.remove();
+});
 calcGoal();
 calc();render();openFromHash(true);
 </script></body></html>
