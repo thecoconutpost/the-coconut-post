@@ -96,6 +96,51 @@ section{padding:38px 0 4px}
 .bar{height:14px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden;display:flex;margin-top:12px}
 .bar i{display:block;height:100%}.bar .inv{background:#fff}.bar .gain{background:var(--gold)}
 .legend{font-size:12px;color:#cfe6d4;margin-top:6px}
+.calc-tabs{display:flex;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px;margin:0 0 24px;max-width:520px}
+.calc-tab{flex:1;border:0;background:none;color:#cfe6d4;font-weight:800;font-size:15px;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.calc-tab[aria-selected="true"]{background:var(--gold);color:var(--green)}
+.calc-tab:focus-visible,.goal-chip:focus-visible,.preset-chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.preset-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 7px}
+.preset-chip{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#eaf5ec;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px}
+.preset-chip[aria-pressed="true"]{background:var(--gold);color:var(--green);border-color:var(--gold)}
+.preset-note{font-size:12px;color:#cfe6d4;margin:0;line-height:1.5}
+.range-hint{display:flex;justify-content:space-between;font-size:12px;color:#cfe6d4;margin-top:2px}
+.ctl label{align-items:center;gap:10px}
+.numwrap{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:2px 9px;color:var(--gold);font-weight:800}
+.numwrap input{width:108px;background:none;border:0;color:#fff;font-weight:800;text-align:right;padding:4px 0;min-height:32px}
+.numwrap input:focus{outline:none}.numwrap:focus-within{outline:2px solid var(--gold)}
+.numwrap.small input{width:52px}
+.goal-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.goal-chip{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#eaf5ec;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:42px}
+.goal-chip[aria-pressed="true"]{background:var(--gold);color:var(--green);border-color:var(--gold)}
+.custom-goal{margin:-8px 0 18px}
+.custom-goal label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.custom-goal input{width:100%;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;padding:10px 14px}
+.custom-goal input::placeholder{color:#cfe6d4}
+.donut-row{display:flex;gap:18px;align-items:center;margin-top:14px}
+.donut{width:118px;height:118px;flex:none;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:15}
+.donut .track{stroke:rgba(255,255,255,.18)}
+.donut .seg-inv{stroke:#fff}
+.donut .seg-gain{stroke:var(--gold)}
+.donut-legend{font-size:13.5px;color:#cfe6d4;line-height:1.9}
+.donut-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.donut-legend b{color:#fff}
+.year-table-wrap{margin-top:22px}
+.year-table-wrap h3{font-family:Newsreader,serif;font-size:22px;margin:0 0 10px;color:#fff}
+.year-scroll{max-height:264px;overflow-y:auto;border:1px solid rgba(255,255,255,.22);border-radius:14px}
+.year-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.year-table th{position:sticky;top:0;background:#0e4a35;color:#ffe1a1;text-align:right;padding:9px 12px;font-size:12px;letter-spacing:.04em}
+.year-table th:first-child,.year-table td:first-child{text-align:left}
+.year-table td{padding:7px 12px;text-align:right;color:#eaf5ec;border-top:1px solid rgba(255,255,255,.1)}
+.year-table tr:last-child td{font-weight:800;color:var(--gold)}
+.goal-result-title{font-family:Newsreader,serif;font-size:26px;line-height:1.25;margin:0 0 4px;color:#fff}
+.goal-progress{height:16px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;display:flex;margin:14px 0 6px}
+.goal-progress i{display:block;height:100%}
+.goal-progress .inv{background:#fff}.goal-progress .gain{background:var(--gold)}
+.calc-foot{margin-top:24px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+.calc-foot .share-block{margin:0}
+@media(max-width:560px){.donut{width:96px;height:96px}.calc-tab{font-size:14px;padding:10px 6px}.year-table{font-size:12px}.year-table th,.year-table td{padding:7px 8px}.numwrap input{width:96px}}
 .topics{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:left;cursor:pointer;color:var(--ink)}
 .topic b{font-family:Newsreader,serif;font-size:22px;color:var(--green);display:block;margin-bottom:6px}
@@ -195,20 +240,61 @@ dialog::backdrop{background:rgba(8,30,18,.68)}
 <section id="news"><div class="sec-head"><h2>News</h2><p>Money news that affects your savings — explained simply, with sources and dates.</p></div>
 <div class="grid" id="newsGrid"></div></section>
 
-<div class="calc" id="calculator"><span id="sip" aria-hidden="true"></span><h2>Try it: SIP calculator</h2>
-<p class="sub">See what a monthly SIP could grow to over time. The return is only an assumption for learning — mutual funds do not guarantee returns.</p>
-<p class="share-disclaimer share-disclaimer--dark"><strong>Disclaimer:</strong> Education only — not financial advice, not SEBI-registered. Markets carry risk. <a href="#disclaimer">Read more</a></p>
-<div class="share-block share-block--dark" data-share-row="sip"></div>
+<div class="calc" id="calculator"><span id="sip" aria-hidden="true"></span><h2>SIP Calculator</h2>
+<p class="sub">Plan a monthly SIP, or work backwards from a goal — home, car, education and more. The return is only an assumption for learning — mutual funds do not guarantee returns.</p>
+<div class="calc-tabs" role="tablist" aria-label="Calculator type">
+<button type="button" class="calc-tab" id="tab-sip" role="tab" aria-selected="true" aria-controls="panel-sip">SIP Calculator</button>
+<button type="button" class="calc-tab" id="tab-goal" role="tab" aria-selected="false" aria-controls="panel-goal">Goal Calculator</button>
+</div>
+
+<div id="panel-sip" role="tabpanel" aria-labelledby="tab-sip">
 <div class="calc-grid"><div>
-<div class="ctl"><label for="amt">Monthly SIP <output id="amtOut">₹5,000</output></label><input id="amt" type="range" min="500" max="50000" step="500" value="5000"></div>
-<div class="ctl"><label for="yrs">Time period <output id="yrsOut">15 years</output></label><input id="yrs" type="range" min="1" max="35" step="1" value="15"></div>
-<div class="ctl"><label for="ret">Expected return (assumed) <output id="retOut">12% / year</output></label><input id="ret" type="range" min="4" max="16" step="0.5" value="12"></div>
+<div class="ctl"><label for="amt">Monthly SIP <span class="numwrap">₹<input id="amtNum" type="number" min="100" max="500000" step="100" value="5000" aria-label="Monthly SIP amount in rupees"></span></label><input id="amt" type="range" min="100" max="500000" step="100" value="5000"><div class="range-hint"><span>₹100</span><span>₹5,00,000</span></div></div>
+<div class="ctl"><label for="yrs">Time period <span class="numwrap small"><input id="yrsNum" type="number" min="1" max="40" step="1" value="15" aria-label="Time period in years">yrs</span></label><input id="yrs" type="range" min="1" max="35" step="1" value="15"></div>
+<div class="ctl"><label for="ret">Expected return (assumed) <span class="numwrap small"><input id="retNum" type="number" min="1" max="20" step="0.1" value="12" aria-label="Expected return percent per year">%</span></label><input id="ret" type="range" min="4" max="16" step="0.1" value="12"><div class="preset-chips" data-presets="sip" aria-label="Choose expected return by instrument"></div><p class="preset-note">Tap an instrument to auto-select its return. 10-year average approx. — past return is not guaranteed. You can still change the slider.</p></div>
+<div class="year-table-wrap"><h3>Year by year</h3>
+<div class="year-scroll"><table class="year-table"><thead><tr><th>Year</th><th>You invest</th><th>Est. value</th><th>Est. gain</th></tr></thead><tbody id="yearRows"></tbody></table></div></div>
 </div><div class="result" aria-live="polite">
 <div style="font-size:13px;font-weight:800;letter-spacing:.08em">ESTIMATED VALUE</div><div class="big" id="fv">—</div>
+<div class="donut-row">
+<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Donut chart of invested amount versus estimated gain"><circle class="track" cx="60" cy="60" r="50"></circle><circle class="seg-inv" id="donutInv" cx="60" cy="60" r="50"></circle><circle class="seg-gain" id="donutGain" cx="60" cy="60" r="50"></circle></svg>
+<div class="donut-legend"><div><i style="background:#fff"></i>Invested<br><b id="invested">—</b></div><div><i style="background:var(--gold)"></i>Est. gain<br><b id="gain">—</b></div></div>
+</div>
 <div class="bar"><i class="inv" id="barInv"></i><i class="gain" id="barGain"></i></div>
 <div class="legend">White = money you put in · Yellow = estimated growth</div>
-<table><tr><td>You invest</td><td id="invested">—</td></tr><tr><td>Estimated growth</td><td id="gain">—</td></tr></table>
-</div></div></div>
+<table><tr><td>Monthly SIP</td><td id="sipMonthly">—</td></tr><tr><td>Time period</td><td id="sipYears">—</td></tr><tr><td>Assumed return</td><td id="sipRet">—</td></tr></table>
+</div></div>
+</div>
+
+<div id="panel-goal" role="tabpanel" aria-labelledby="tab-goal" hidden>
+<div class="goal-chips" id="goalChips" aria-label="Choose your goal">
+<button type="button" class="goal-chip" data-goal="Home" data-amount="5000000" aria-pressed="true">🏠 Home</button>
+<button type="button" class="goal-chip" data-goal="Car" data-amount="1000000" aria-pressed="false">🚗 Car</button>
+<button type="button" class="goal-chip" data-goal="Child Education" data-amount="2500000" aria-pressed="false">🎓 Child Education</button>
+<button type="button" class="goal-chip" data-goal="Wedding" data-amount="1500000" aria-pressed="false">💍 Wedding</button>
+<button type="button" class="goal-chip" data-goal="Retirement" data-amount="10000000" aria-pressed="false">🏖️ Retirement</button>
+<button type="button" class="goal-chip" data-goal="Travel" data-amount="500000" aria-pressed="false">✈️ Travel</button>
+<button type="button" class="goal-chip" data-goal="Custom" data-amount="" aria-pressed="false">🎯 Custom Goal</button>
+</div>
+<div class="custom-goal" id="customGoalWrap" hidden><label for="customGoalName">Your goal name</label><input id="customGoalName" type="text" maxlength="40" placeholder="e.g. Daughter's future, New bike, Shop"></div>
+<div class="calc-grid"><div>
+<div class="ctl"><label for="goalAmt">Goal amount <span class="numwrap">₹<input id="goalAmtNum" type="number" min="100000" max="100000000" step="10000" value="5000000" aria-label="Goal amount in rupees"></span></label><input id="goalAmt" type="range" min="100000" max="100000000" step="100000" value="5000000"><div class="range-hint"><span>₹1,00,000</span><span>₹10 crore</span></div></div>
+<div class="ctl"><label for="goalYrs">Time to goal <span class="numwrap small"><input id="goalYrsNum" type="number" min="1" max="40" step="1" value="15" aria-label="Years to goal">yrs</span></label><input id="goalYrs" type="range" min="1" max="35" step="1" value="15"></div>
+<div class="ctl"><label for="goalRet">Expected return (assumed) <span class="numwrap small"><input id="goalRetNum" type="number" min="1" max="20" step="0.1" value="12" aria-label="Expected return percent per year for goal">%</span></label><input id="goalRet" type="range" min="4" max="16" step="0.1" value="12"><div class="preset-chips" data-presets="goal" aria-label="Choose expected return by instrument"></div><p class="preset-note">Tap an instrument to auto-select its return. 10-year average approx. — past return is not guaranteed. You can still change the slider.</p></div>
+</div><div class="result" aria-live="polite">
+<p class="goal-result-title" id="goalTitle">🏠 Home Goal</p>
+<div style="font-size:13px;font-weight:800;letter-spacing:.08em">MONTHLY SIP NEEDED</div><div class="big" id="goalMonthly">—</div>
+<div class="goal-progress" role="img" aria-label="Progress bar showing invested amount and estimated growth reaching your goal"><i class="inv" id="goalBarInv"></i><i class="gain" id="goalBarGain"></i></div>
+<div class="legend">White = you invest · Yellow = estimated growth · Together = your goal</div>
+<table><tr><td>Goal amount</td><td id="goalAmountOut">—</td></tr><tr><td>Time to goal</td><td id="goalYearsOut">—</td></tr><tr><td>You invest in total</td><td id="goalInvested">—</td></tr><tr><td>Estimated growth</td><td id="goalGain">—</td></tr></table>
+</div></div>
+</div>
+
+<div class="calc-foot">
+<p class="share-disclaimer share-disclaimer--dark"><strong>Disclaimer:</strong> Education only — not financial advice, not SEBI-registered. Markets carry risk; returns are assumed, not guaranteed. <a href="#disclaimer">Read more</a></p>
+<div class="share-block share-block--dark" data-share-row="sip"></div>
+</div>
+</div>
 
 <section id="topics"><div class="sec-head"><h2>What I write about</h2><p>Five areas. Tap one to see its posts.</p></div>
 <div class="topics">
@@ -434,8 +520,22 @@ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'
 };
 var SHARE_BUTTONS=[["whatsapp","WhatsApp"],["telegram","Telegram"],["facebook","Facebook"],["instagram","Instagram"],["linkedin","LinkedIn"],["snapchat","Snapchat"],["copy","Copy link"],["share","Share"]];
+var calcState={tab:"sip",goal:"Home",goalEmoji:"🏠"};
+function sipShareText(){
+var url="https://www.thecoconutpost.in/sip-calculator";
+if(calcState.tab==="goal"){
+var g=document.getElementById("goalTitle").textContent;
+var monthly=document.getElementById("goalMonthly").textContent;
+var amt=document.getElementById("goalAmountOut").textContent;
+var yrs=document.getElementById("goalYearsOut").textContent;
+var ret=document.getElementById("goalRetNum").value;
+return g+": "+amt+" in "+yrs+"\nMonthly SIP needed: "+monthly+" (at "+ret+"% assumed return)\nPlan your goal 👇\n"+url;
+}
+var m=document.getElementById("amtNum").value,y=document.getElementById("yrsNum").value,r=document.getElementById("retNum").value;
+return "📈 SIP Calculator: ₹"+(+m).toLocaleString("en-IN")+"/month for "+y+(+y===1?" year":" years")+" at "+r+"% could grow to "+document.getElementById("fv").textContent+" (Invested "+document.getElementById("invested").textContent+", Est. gain "+document.getElementById("gain").textContent+")\nCheck yourself 👇\n"+url;
+}
 function getShareData(kind){
-if(kind==="sip")return{url:"https://www.thecoconutpost.in/sip-calculator",title:"Free SIP Calculator — The Coconut Post"};
+if(kind==="sip"){var txt=sipShareText();return{url:"https://www.thecoconutpost.in/sip-calculator",title:calcState.tab==="goal"?"Goal Calculator — The Coconut Post":"Free SIP Calculator — The Coconut Post",text:txt,nativeText:txt.replace(/\nhttps:\/\/www\.thecoconutpost\.in\/sip-calculator$/,"")}}
 if(!currentPost)return null;
 return{url:"https://www.thecoconutpost.in/"+SHARE_SLUG[currentPost.id],title:currentPost.title+" — The Coconut Post"};
 }
@@ -446,23 +546,24 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 }
 function handleShare(kind,action,msg){
 var d=getShareData(kind);if(!d)return;
-var u=encodeURIComponent(d.url),t=encodeURIComponent(d.title);
+var u=encodeURIComponent(d.url),t=encodeURIComponent(d.nativeText||d.title);
+var fullText=d.text||(d.title+"\n"+d.url);
 msg.textContent="";
-if(action==="whatsapp")window.open("https://wa.me/?text="+encodeURIComponent(d.title+"\n"+d.url),"_blank","noopener");
+if(action==="whatsapp")window.open("https://wa.me/?text="+encodeURIComponent(fullText),"_blank","noopener");
 else if(action==="telegram")window.open("https://t.me/share/url?url="+u+"&text="+t,"_blank","noopener");
 else if(action==="facebook")window.open("https://www.facebook.com/sharer/sharer.php?u="+u,"_blank","noopener");
 else if(action==="linkedin")window.open("https://www.linkedin.com/sharing/share-offsite/?url="+u,"_blank","noopener");
-else if(action==="instagram"){window.open("https://www.instagram.com/","_blank","noopener");copyShareLink(d.url,msg,"Link copied — paste it in Instagram: ")}
-else if(action==="snapchat"){window.open("https://www.snapchat.com/","_blank","noopener");copyShareLink(d.url,msg,"Link copied — paste it in Snapchat: ")}
-else if(action==="copy")copyShareLink(d.url,msg);
+else if(action==="instagram"){window.open("https://www.instagram.com/","_blank","noopener");copyShareLink(fullText,msg,"Result copied — paste it in Instagram: ")}
+else if(action==="snapchat"){window.open("https://www.snapchat.com/","_blank","noopener");copyShareLink(fullText,msg,"Result copied — paste it in Snapchat: ")}
+else if(action==="copy")copyShareLink(fullText,msg,d.text?"Result copied: ":"Link copied: ");
 else if(action==="share"){
-if(navigator.share){navigator.share({title:d.title,text:d.title,url:d.url}).catch(function(e){if(e&&e.name!=="AbortError")copyShareLink(d.url,msg)})}
-else copyShareLink(d.url,msg);
+if(navigator.share){navigator.share({title:d.title,text:d.nativeText||d.title,url:d.url}).catch(function(e){if(e&&e.name!=="AbortError")copyShareLink(fullText,msg)})}
+else copyShareLink(fullText,msg);
 }
 }
 document.querySelectorAll("[data-share-row]").forEach(function(row){
 var kind=row.getAttribute("data-share-row");
-var label=kind==="sip"?"Share SIP Calculator":"Share this post";
+var label=kind==="sip"?"Share your result":"Share this post";
 row.innerHTML='<p class="share-label">'+label+'</p><div class="share-icons">'+SHARE_BUTTONS.map(function(b){
 return '<button type="button" class="share-icon-btn" data-share-action="'+b[0]+'" aria-label="Share on '+b[1]+'" title="'+b[1]+'"><span class="share-ico share-ico--'+b[0]+'">'+SHARE_ICONS[b[0]]+'</span><span class="share-name">'+b[1]+'</span></button>';
 }).join("")+'</div><span class="share-msg" aria-live="polite"></span>';
@@ -505,18 +606,108 @@ render();document.getElementById("posts").scrollIntoView({behavior:"smooth"});}
 document.querySelectorAll("[data-cat]").forEach(function(el){el.addEventListener("click",function(){setCat(el.getAttribute("data-cat"))})});
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;render()});
 function inr(n){if(n>=1e7)return "₹"+(n/1e7).toFixed(2)+" crore";if(n>=1e5)return "₹"+(n/1e5).toFixed(2)+" lakh";return "₹"+Math.round(n).toLocaleString("en-IN")}
+function inrFull(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function fvSip(amt,yrs,ret){var i=ret/100/12,n=yrs*12;return i===0?amt*n:amt*((Math.pow(1+i,n)-1)/i)*(1+i)}
+function clamp(v,min,max){v=parseFloat(v);if(isNaN(v))v=min;return Math.min(max,Math.max(min,v))}
+function syncPair(sliderId,numId,min,max,onChange){
+var slider=document.getElementById(sliderId),num=document.getElementById(numId);
+slider.addEventListener("input",function(){num.value=slider.value;onChange()});
+num.addEventListener("input",function(){var v=clamp(num.value,min,max);if(v>=+slider.min&&v<=+slider.max)slider.value=v;onChange()});
+num.addEventListener("change",function(){num.value=clamp(num.value,min,max);if(+num.value>=+slider.min&&+num.value<=+slider.max)slider.value=num.value;onChange()});
+}
 function calc(){
-var amt=+document.getElementById("amt").value,yrs=+document.getElementById("yrs").value,ret=+document.getElementById("ret").value;
-document.getElementById("amtOut").textContent="₹"+amt.toLocaleString("en-IN");
-document.getElementById("yrsOut").textContent=yrs+(yrs===1?" year":" years");
-document.getElementById("retOut").textContent=ret+"% / year";
-var i=ret/100/12,n=yrs*12,fv=i===0?amt*n:amt*((Math.pow(1+i,n)-1)/i)*(1+i),invested=amt*n,gain=fv-invested;
+var amt=clamp(document.getElementById("amtNum").value,100,500000);
+var yrs=clamp(document.getElementById("yrsNum").value,1,40);
+var ret=clamp(document.getElementById("retNum").value,1,20);
+var fv=fvSip(amt,yrs,ret),invested=amt*yrs*12,gain=fv-invested;
 document.getElementById("fv").textContent=inr(fv);
-document.getElementById("invested").textContent=inr(invested);
-document.getElementById("gain").textContent=inr(gain);
+document.getElementById("invested").textContent=inr(invested)+" ("+Math.round(invested/fv*100)+"%)";
+document.getElementById("gain").textContent=inr(gain)+" ("+Math.round(gain/fv*100)+"%)";
+document.getElementById("sipMonthly").textContent=inrFull(amt);
+document.getElementById("sipYears").textContent=yrs+(yrs===1?" year":" years");
+document.getElementById("sipRet").textContent=ret+"% / year";
 document.getElementById("barInv").style.width=(invested/fv*100)+"%";
 document.getElementById("barGain").style.width=(gain/fv*100)+"%";
+var C=2*Math.PI*50,invLen=C*invested/fv,gainLen=C*gain/fv;
+var di=document.getElementById("donutInv"),dg=document.getElementById("donutGain");
+di.setAttribute("stroke-dasharray",invLen+" "+(C-invLen));di.setAttribute("stroke-dashoffset","0");
+dg.setAttribute("stroke-dasharray",gainLen+" "+(C-gainLen));dg.setAttribute("stroke-dashoffset",-invLen);
+var rows="";
+for(var y=1;y<=yrs;y++){var v=fvSip(amt,y,ret),inv=amt*y*12;rows+="<tr><td>Year "+y+"</td><td>"+inr(inv)+"</td><td>"+inr(v)+"</td><td>"+inr(v-inv)+"</td></tr>"}
+document.getElementById("yearRows").innerHTML=rows;
 }
-["amt","yrs","ret"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+function goalName(){
+if(calcState.goal==="Custom"){var c=document.getElementById("customGoalName").value.trim();return "🎯 "+(c||"Custom")+" Goal"}
+return calcState.goalEmoji+" "+calcState.goal+" Goal";
+}
+function calcGoal(){
+var goal=clamp(document.getElementById("goalAmtNum").value,100000,100000000);
+var yrs=clamp(document.getElementById("goalYrsNum").value,1,40);
+var ret=clamp(document.getElementById("goalRetNum").value,1,20);
+var i=ret/100/12,n=yrs*12;
+var monthly=i===0?goal/n:goal/(((Math.pow(1+i,n)-1)/i)*(1+i));
+var invested=monthly*n,gain=goal-invested;
+document.getElementById("goalTitle").textContent=goalName();
+document.getElementById("goalMonthly").textContent=inrFull(monthly)+" / month";
+document.getElementById("goalAmountOut").textContent=inr(goal);
+document.getElementById("goalYearsOut").textContent=yrs+(yrs===1?" year":" years");
+document.getElementById("goalInvested").textContent=inr(invested);
+document.getElementById("goalGain").textContent=inr(gain);
+document.getElementById("goalBarInv").style.width=(invested/goal*100)+"%";
+document.getElementById("goalBarGain").style.width=(gain/goal*100)+"%";
+}
+function setCalcTab(tab){
+calcState.tab=tab;
+document.getElementById("tab-sip").setAttribute("aria-selected",tab==="sip"?"true":"false");
+document.getElementById("tab-goal").setAttribute("aria-selected",tab==="goal"?"true":"false");
+document.getElementById("panel-sip").hidden=tab!=="sip";
+document.getElementById("panel-goal").hidden=tab!=="goal";
+var msg=document.querySelector('[data-share-row="sip"] .share-msg');if(msg)msg.textContent="";
+}
+document.getElementById("tab-sip").addEventListener("click",function(){setCalcTab("sip")});
+document.getElementById("tab-goal").addEventListener("click",function(){setCalcTab("goal")});
+var RETURN_PRESETS=[["Nifty 50",12],["Sensex",12],["Gold",10],["Silver",9],["PPF",7.1],["Bank FD",6.8],["Large Cap Fund",12],["Flexi Cap Fund",13],["Mid Cap Fund",14],["Small Cap Fund",15],["Custom",null]];
+function markCustom(kind){
+document.querySelectorAll('[data-presets="'+kind+'"] .preset-chip').forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-preset")==="Custom"?"true":"false")});
+}
+function buildPresets(kind,sliderId,numId,onChange){
+var wrap=document.querySelector('[data-presets="'+kind+'"]');if(!wrap)return;
+RETURN_PRESETS.forEach(function(pr){
+var b=document.createElement("button");b.type="button";b.className="preset-chip";b.textContent=pr[0];
+b.setAttribute("data-preset",pr[0]);b.setAttribute("aria-pressed","false");
+b.addEventListener("click",function(){
+wrap.querySelectorAll(".preset-chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+b.setAttribute("aria-pressed","true");
+if(pr[1]===null){var n=document.getElementById(numId);n.focus();n.select();return}
+document.getElementById(numId).value=pr[1];
+document.getElementById(sliderId).value=pr[1];
+onChange();
+});
+wrap.appendChild(b);
+});
+}
+buildPresets("sip","ret","retNum",calc);
+buildPresets("goal","goalRet","goalRetNum",calcGoal);
+syncPair("amt","amtNum",100,500000,calc);
+syncPair("yrs","yrsNum",1,40,calc);
+syncPair("ret","retNum",1,20,function(){markCustom("sip");calc()});
+syncPair("goalAmt","goalAmtNum",100000,100000000,calcGoal);
+syncPair("goalYrs","goalYrsNum",1,40,calcGoal);
+syncPair("goalRet","goalRetNum",1,20,function(){markCustom("goal");calcGoal()});
+document.querySelectorAll("#goalChips .goal-chip").forEach(function(chip){
+chip.addEventListener("click",function(){
+document.querySelectorAll("#goalChips .goal-chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+chip.setAttribute("aria-pressed","true");
+calcState.goal=chip.getAttribute("data-goal");
+calcState.goalEmoji=chip.textContent.trim().split(" ")[0];
+document.getElementById("customGoalWrap").hidden=calcState.goal!=="Custom";
+var amt=chip.getAttribute("data-amount");
+if(amt){document.getElementById("goalAmtNum").value=amt;document.getElementById("goalAmt").value=Math.min(100000000,Math.max(100000,+amt))}
+calcGoal();
+if(calcState.goal==="Custom")document.getElementById("customGoalName").focus();
+});
+});
+document.getElementById("customGoalName").addEventListener("input",calcGoal);
+calcGoal();
 calc();render();openFromHash(true);
 </script></body></html>
